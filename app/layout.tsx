@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/data";
 import { FloatingBackButton } from "@/components/BackButton";
+import { Preloader } from "@/components/Preloader";
 
 const cormorantGaramond = Cormorant_Garamond({
   subsets: ["latin"],
@@ -108,6 +109,7 @@ export default function RootLayout({
       className={`${cormorantGaramond.variable} ${inter.variable}`}
     >
       <body className="bg-brand-cream text-brand-text antialiased selection:bg-brand-bronze selection:text-white">
+        <Preloader />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingJsonLd) }}
