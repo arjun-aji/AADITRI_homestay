@@ -1,8 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  distDir:
-    process.env.NODE_ENV === "production" ? ".next.nosync" : ".next.dev.nosync",
+  ...(process.env.VERCEL
+    ? {}
+    : {
+        distDir:
+          process.env.NODE_ENV === "production"
+            ? ".next.nosync"
+            : ".next.dev.nosync",
+      }),
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
