@@ -1,14 +1,17 @@
 import type { NextConfig } from "next";
 
+const useNosyncDistDir =
+  process.platform === "darwin" && !process.env.VERCEL && !process.env.CI;
+
 const nextConfig: NextConfig = {
-  ...(process.env.VERCEL
-    ? {}
-    : {
+  ...(useNosyncDistDir
+    ? {
         distDir:
           process.env.NODE_ENV === "production"
             ? ".next.nosync"
             : ".next.dev.nosync",
-      }),
+      }
+    : {}),
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
